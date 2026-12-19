@@ -1,0 +1,12 @@
+:host { display: block; background: #f5f7fb; min-height: 80vh; font-family: Arial, sans-serif; color: #172b4d; }
+.success-page { padding: 60px 7%; display: grid; place-items: center; }
+.success-card { background: #fff; max-width: 560px; width: 100%; text-align: center; padding: 40px 34px; border-radius: 16px; box-shadow: 0 10px 35px #1b3b6a12; }
+.check { width: 70px; height: 70px; margin: 0 auto 18px; border-radius: 50%; background: #e5f8ef; color: #1e8a56; font-size: 36px; display: grid; place-items: center; font-weight: 800; }
+h1 { margin: 0 0 10px; font-size: 28px; }
+p { color: #718096; line-height: 1.7; }
+.summary { text-align: left; background: #f7f9fd; border-radius: 12px; padding: 18px 20px; margin: 24px 0; display: grid; gap: 14px; }
+.summary small { display: block; color: #8490a3; font-size: 12px; margin-bottom: 3px; }
+.actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.actions a { padding: 13px 20px; border-radius: 9px; text-decoration: none; font-weight: 700; font-size: 14px; }
+.primary { background: #3478f6; color: #fff; }
+.secondary { background: #fff; color: #263d5c; border: 1px solid #dce4f0; }

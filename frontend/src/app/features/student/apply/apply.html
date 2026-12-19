@@ -1,0 +1,79 @@
+<div class="apply-page">
+  <div class="apply-container">
+    <a [routerLink]="['/opportunity', opportunity()?.id ?? '']" class="back-link">← Back to Opportunity</a>
+
+    @if (opportunity(); as o) {
+      <div class="apply-layout">
+        <section class="card summary">
+          <span class="eyebrow">{{ o.type.toUpperCase() }}</span>
+          <h2>{{ o.title }}</h2>
+          <p class="company">{{ o.companyName }}</p>
+
+          <ul class="meta">
+            <li>📍 {{ o.location }}, Jordan</li>
+            <li>🕒 {{ o.duration }}</li>
+            <li>▣ {{ o.categoryName }}</li>
+            <li>📅 Deadline: <strong>{{ o.deadline | date: 'longDate' }}</strong></li>
+          </ul>
+
+          <h3>Required Skills</h3>
+          <div class="skills">
+            @for (s of o.skills; track s) {
+              <span>{{ s }}</span>
+            }
+          </div>
+
+          <h3>Qualifications</h3>
+          <ul class="quals">
+            @for (q of o.qualifications; track q) {
+              <li>{{ q }}</li>
+            }
+          </ul>
+        </section>
+
+        <section class="card form-card">
+          <h1>Submit Your Application</h1>
+
+          @if (blockedReason()) {
+            <div class="alert">{{ blockedReason() }}</div>
+          } @else if (alreadyApplied()) {
+            <div class="alert">
+              You have already applied to this opportunity.
+              <a routerLink="/my-applications">View my applications</a>
+            </div>
+          } @else {
+            @if (student(); as s) {
+              <div class="applicant">
+                <strong>{{ s.fullName }}</strong>
+                <span>{{ s.email }} · {{ s.institution }} · {{ s.major }}</span>
+                <a routerLink="/profile">Edit my profile</a>
+              </div>
+            }
+
+            <form (ngSubmit)="submit()" novalidate>
+              <label for="letter">Cover letter / application message *</label>
+              <textarea
+                id="letter"
+                name="letter"
+                rows="9"
+                [(ngModel)]="coverLetter"
+                placeholder="Tell the company why you are a good fit for this opportunity..."></textarea>
+              <small class="hint">{{ coverLetter.trim().length }} characters (minimum {{ minLetter }})</small>
+
+              @if (error()) {
+                <div class="alert" role="alert">{{ error() }}</div>
+              }
+
+              <button type="submit" class="submit-btn" [disabled]="saving()">Submit Application →</button>
+            </form>
+          }
+        </section>
+      </div>
+    } @else {
+      <section class="card form-card">
+        <h1>Opportunity not found</h1>
+        <p>This opportunity does not exist.</p>
+      </section>
+    }
+  </div>
+</div>

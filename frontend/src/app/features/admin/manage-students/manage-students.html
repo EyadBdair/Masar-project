@@ -1,0 +1,67 @@
+<div class="adm-page">
+  <div class="adm-head">
+    <div>
+      <h1>Student Management</h1>
+      <p>View registered student profiles.</p>
+    </div>
+  </div>
+
+  <div class="adm-card">
+    <div class="adm-toolbar">
+      <input class="adm-input" type="text" placeholder="Search by name, email or institution..."
+        [ngModel]="search()" (ngModelChange)="search.set($event)" />
+    </div>
+    <div class="adm-table-wrap">
+      <table class="adm-table">
+        <thead>
+          <tr><th>STUDENT</th><th>INSTITUTION</th><th>MAJOR</th><th>PHONE</th><th>APPLICATIONS</th><th></th></tr>
+        </thead>
+        <tbody>
+          @for (s of rows(); track s.id) {
+            <tr>
+              <td><strong>{{ s.fullName }}</strong><small>{{ s.email }}</small></td>
+              <td>{{ s.institution }}</td>
+              <td>{{ s.major }}</td>
+              <td>{{ s.phone }}</td>
+              <td>{{ s.applications }}</td>
+              <td><button type="button" class="adm-btn ghost" (click)="open(s)">View Profile</button></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" class="adm-empty">No students found.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+@if (selected(); as s) {
+  <div class="adm-modal-overlay" (click)="selected.set(null)">
+    <div class="adm-modal" (click)="$event.stopPropagation()">
+      <h2>{{ s.fullName }}</h2>
+      <p><strong>Email:</strong> {{ s.email }}<br />
+        <strong>Phone:</strong> {{ s.phone }}<br />
+        <strong>Institution:</strong> {{ s.institution }}<br />
+        <strong>Major:</strong> {{ s.major }}</p>
+      <p><strong>Skills:</strong> {{ s.skills || 'Not provided' }}</p>
+      <p><strong>Experience:</strong> {{ s.experience || 'Not provided' }}</p>
+      <p><strong>CV:</strong> @if (s.cvFileName) {
+          <button type="button" class="adm-btn ghost" (click)="downloadCv(s)">⬇ {{ s.cvFileName }}</button>
+        } @else { Not provided }</p>
+      @if (error()) {
+        <div class="adm-error" role="alert">{{ error() }}</div>
+      }
+      <p><strong>Applications:</strong></p>
+      <ul>
+        @for (a of applicationsOf(s); track a.id) {
+          <li>{{ a.opportunity?.title }} - {{ a.status }}</li>
+        } @empty {
+          <li>No applications.</li>
+        }
+      </ul>
+      <div class="adm-modal-actions">
+        <button type="button" class="adm-btn primary" (click)="selected.set(null)">Close</button>
+      </div>
+    </div>
+  </div>
+}

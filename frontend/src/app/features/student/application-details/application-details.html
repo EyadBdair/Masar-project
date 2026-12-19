@@ -1,0 +1,37 @@
+<div class="det-page">
+  <div class="det-container">
+    <a routerLink="/my-applications" class="back">← Back to My Applications</a>
+
+    @if (application(); as a) {
+      <section class="card">
+        <div class="top">
+          <div>
+            <span class="eyebrow">APPLICATION #{{ a.id }}</span>
+            <h1>{{ opportunity()?.title ?? 'Opportunity removed' }}</h1>
+            <p class="company">{{ opportunity()?.companyName }}</p>
+          </div>
+          <span [class]="statusClass(a.status)">{{ a.status }}</span>
+        </div>
+
+        <div class="grid">
+          <div><small>Submitted on</small><strong>{{ a.submittedAt | date: 'medium' }}</strong></div>
+          <div><small>Type</small><strong>{{ opportunity()?.type }}</strong></div>
+          <div><small>Location</small><strong>{{ opportunity()?.location }}</strong></div>
+          <div><small>Deadline</small><strong>{{ opportunity()?.deadline | date: 'longDate' }}</strong></div>
+        </div>
+
+        <h3>Your cover letter</h3>
+        <p class="letter">{{ a.coverLetter }}</p>
+
+        @if (opportunity()) {
+          <a [routerLink]="['/opportunity', opportunity()!.id]" class="link">View the opportunity →</a>
+        }
+      </section>
+    } @else {
+      <section class="card">
+        <h1>Application not found</h1>
+        <p>This application does not exist or does not belong to your account.</p>
+      </section>
+    }
+  </div>
+</div>

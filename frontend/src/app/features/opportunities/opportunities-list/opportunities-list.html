@@ -1,0 +1,116 @@
+<section class="page-header">
+  <span class="eyebrow">FIND YOUR FUTURE</span>
+  <h1>Explore Internship Opportunities</h1>
+  <p>Discover training opportunities and take the next step in your career.</p>
+</section>
+
+<section class="search-section">
+
+  <div class="search-box">
+    <span>⌕</span>
+    <input
+      type="text"
+      placeholder="Search by job title or company..."
+      [ngModel]="searchText()"
+      (ngModelChange)="searchText.set($event)">
+  </div>
+
+  <div class="filters">
+
+    <select [ngModel]="selectedField()" (ngModelChange)="selectedField.set($event)">
+      <option value="">All Fields</option>
+      @for (f of fields(); track f) {
+        <option [value]="f">{{ f }}</option>
+      }
+    </select>
+
+    <select [ngModel]="selectedLocation()" (ngModelChange)="selectedLocation.set($event)">
+      <option value="">All Locations</option>
+      @for (l of locations(); track l) {
+        <option [value]="l">{{ l }}</option>
+      }
+    </select>
+
+    <select [ngModel]="selectedType()" (ngModelChange)="selectedType.set($event)">
+      <option value="">All Types</option>
+      @for (t of types(); track t) {
+        <option [value]="t">{{ t }}</option>
+      }
+    </select>
+
+    <button class="clear-btn" (click)="clearFilters()">
+      Clear Filters
+    </button>
+
+  </div>
+</section>
+
+<section class="results-section">
+
+  <div class="results-heading">
+    <div>
+      <h2>Available Opportunities</h2>
+      <p>Find the right opportunity for your skills and interests.</p>
+    </div>
+
+    <span class="results-count">
+      {{ filteredOpportunities().length }} Opportunities
+    </span>
+  </div>
+
+  <div class="opportunity-grid">
+
+    @for (job of filteredOpportunities(); track job.id) {
+
+      <div class="opportunity-card">
+
+        <div class="card-top">
+          <div class="company-logo" [class]="'company-logo ' + job.colorClass">
+            {{ job.companyInitial }}
+          </div>
+
+          <div>
+            <span class="type-badge">{{ job.type }}</span>
+            @if (job.status === 'Closed') {
+              <span class="state-badge">Closed</span>
+            } @else if (job.expired) {
+              <span class="state-badge">Expired</span>
+            }
+          </div>
+        </div>
+
+        <h3>{{ job.title }}</h3>
+        <p class="company-name">{{ job.companyName }}</p>
+
+        <p class="description">{{ job.description }}</p>
+
+        <div class="job-info">
+          <span>📍 {{ job.location }}, Jordan</span>
+          <span>🕒 {{ job.duration }}</span>
+          <span>▣ {{ job.categoryName }}</span>
+        </div>
+
+        <div class="deadline">
+          Application Deadline: <strong>{{ job.deadline | date: 'longDate' }}</strong>
+        </div>
+
+        <a [routerLink]="['/opportunity', job.id]" class="details-btn">
+          View Details →
+        </a>
+
+      </div>
+
+    } @empty {
+
+      <div class="empty-state">
+        <div>🔎</div>
+        <h3>No Opportunities Found</h3>
+        <p>Try changing your search or filters.</p>
+        <button (click)="clearFilters()">Reset Search</button>
+      </div>
+
+    }
+
+  </div>
+
+</section>

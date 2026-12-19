@@ -1,0 +1,36 @@
+<nav class="navbar">
+  <a routerLink="/" class="logo">
+    <span class="logo-icon">M</span>
+    Masar
+  </a>
+
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Home
+    </a>
+
+    <a routerLink="/opportunities" routerLinkActive="active">Opportunities</a>
+
+    @if (auth.isStudent()) {
+      <a routerLink="/my-applications" routerLinkActive="active">My Applications</a>
+      <a routerLink="/profile" routerLinkActive="active">Profile</a>
+    }
+
+    @if (auth.isAdmin()) {
+      <a routerLink="/admin" routerLinkActive="active">Admin Dashboard</a>
+    }
+
+    @if (!auth.isLoggedIn()) {
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+    }
+  </div>
+
+  @if (auth.user(); as user) {
+    <div class="user-box">
+      <span class="user-name">{{ user.fullName }}</span>
+      <button type="button" class="logout-btn" (click)="auth.logout()">Logout</button>
+    </div>
+  } @else {
+    <a routerLink="/register" class="register-btn">Register</a>
+  }
+</nav>

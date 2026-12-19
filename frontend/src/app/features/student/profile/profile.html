@@ -1,0 +1,199 @@
+
+<div class="profile-page">
+  <div class="profile-container">
+
+    <div class="page-heading">
+      <span class="eyebrow">STUDENT ACCOUNT</span>
+      <h1>My Profile</h1>
+      <p>Manage your personal information and academic details.</p>
+    </div>
+
+    <div class="profile-layout">
+
+      <aside class="profile-sidebar">
+        <div class="avatar">
+          {{ user()?.fullName?.charAt(0)?.toUpperCase() }}
+        </div>
+
+        <h2>{{ user()?.fullName }}</h2>
+        <p>{{ user()?.major }}</p>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-item">
+          <span>✉</span>
+          <div>
+            <small>Email Address</small>
+            <strong>{{ user()?.email }}</strong>
+          </div>
+        </div>
+
+        <div class="sidebar-item">
+          <span>🎓</span>
+          <div>
+            <small>Institution</small>
+            <strong>{{ user()?.institution }}</strong>
+          </div>
+        </div>
+
+        <a routerLink="/my-applications" class="apps-link">
+          📄 My Applications ({{ applicationsCount() }})
+        </a>
+
+        <div class="profile-status">
+          <span class="status-dot"></span>
+          Student Account
+        </div>
+      </aside>
+
+      <main class="profile-content">
+        <div class="content-heading">
+          <div>
+            <h2>Personal &amp; Academic Information</h2>
+            <p>Update your profile information below.</p>
+          </div>
+
+          <button
+            *ngIf="!isEditing()"
+            class="edit-btn"
+            (click)="editProfile()">
+            ✎ Edit Profile
+          </button>
+        </div>
+
+        <form (ngSubmit)="saveProfile()" novalidate>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                [(ngModel)]="form.fullName"
+                [disabled]="!isEditing()"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                [(ngModel)]="form.email"
+                [disabled]="!isEditing()"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                [(ngModel)]="form.phone"
+                [disabled]="!isEditing()"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="institution">Educational Institution</label>
+              <input
+                id="institution"
+                name="institution"
+                type="text"
+                [(ngModel)]="form.institution"
+                [disabled]="!isEditing()"
+                required>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="major">Major</label>
+              <input
+                id="major"
+                name="major"
+                type="text"
+                [(ngModel)]="form.major"
+                [disabled]="!isEditing()"
+                required>
+            </div>
+
+
+            <div class="form-group full-width">
+              <label for="skills">Skills (comma separated)</label>
+              <input
+                id="skills"
+                name="skills"
+                type="text"
+                [(ngModel)]="form.skills"
+                [disabled]="!isEditing()"
+                placeholder="e.g. HTML, CSS, JavaScript, Angular">
+            </div>
+
+            <div class="form-group full-width">
+              <label>Relevant Experience</label>
+              @for (e of form.experiences; track e; let i = $index) {
+                <div class="experience-row">
+                  <input [name]="'expTitle' + i" type="text" [(ngModel)]="e.title" [disabled]="!isEditing()"
+                    maxlength="200" placeholder="Title, e.g. Web Intern" aria-label="Experience title">
+                  <input [name]="'expOrg' + i" type="text" [(ngModel)]="e.organization" [disabled]="!isEditing()"
+                    maxlength="200" placeholder="Organization" aria-label="Organization">
+                  <input [name]="'expStart' + i" type="date" [(ngModel)]="e.startDate" [disabled]="!isEditing()" aria-label="Start date">
+                  <input [name]="'expEnd' + i" type="date" [(ngModel)]="e.endDate" [disabled]="!isEditing()" aria-label="End date">
+                  @if (isEditing()) {
+                    <button type="button" class="remove-exp" (click)="removeExperience(i)" aria-label="Remove experience">✕</button>
+                  }
+                </div>
+              } @empty {
+                <span class="cv-name">No experience added yet</span>
+              }
+              @if (isEditing()) {
+                <button type="button" class="add-exp" (click)="addExperience()">+ Add experience</button>
+              }
+            </div>
+
+            <div class="form-group full-width">
+              <label for="cv">CV (PDF or Word, max 5 MB)</label>
+              <div class="cv-row">
+                <span class="cv-name">{{ form.cvFileName || 'No CV added yet' }}</span>
+                @if (isEditing()) {
+                  <input id="cv" name="cv" type="file" accept=".pdf,.doc,.docx" (change)="onCvSelected($event)">
+                } @else if (user()?.cvFileName) {
+                  <button type="button" class="add-exp" (click)="downloadCv()">⬇ Download</button>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="error()" class="error-message" role="alert">{{ error() }}</div>
+
+          <div *ngIf="message()" class="success-message">
+            <span>✓</span> {{ message() }}
+          </div>
+
+          <div class="form-actions" *ngIf="isEditing()">
+            <button
+              type="button"
+              class="cancel-btn"
+              (click)="cancel()">
+              Cancel
+            </button>
+
+            <button type="submit" class="save-btn" [disabled]="saving()">
+              Save Changes →
+            </button>
+          </div>
+
+        </form>
+
+        <div class="info-note">
+          <span>ⓘ</span>
+          Keep your profile information updated to improve your internship applications.
+        </div>
+
+      </main>
+    </div>
+  </div>
+</div>

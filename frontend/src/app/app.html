@@ -1,0 +1,12 @@
+<app-navbar></app-navbar>
+
+@if (store.loadError()) {
+  <div class="load-error" role="alert">
+    {{ store.loadError() }}
+    <button type="button" (click)="store.refresh()">Try again</button>
+  </div>
+}
+
+<router-outlet></router-outlet>
+
+<app-footer></app-footer>

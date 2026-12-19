@@ -1,0 +1,9 @@
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 24px; }
+.stat { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 10px 35px #1b3b6a12; }
+.stat span { color: #718096; font-size: 13px; }
+.stat h2 { margin: 8px 0 0; font-size: 34px; color: #3478f6; }
+.quick-links { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.quick-links a { background: #fff; padding: 13px 20px; border-radius: 10px; text-decoration: none; color: #263d5c; font-weight: 700; font-size: 14px; box-shadow: 0 6px 20px #1b3b6a10; }
+.quick-links a:hover { color: #3478f6; }
+.more { color: #3478f6; font-weight: 700; text-decoration: none; }
+@media (max-width: 800px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }

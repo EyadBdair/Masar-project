@@ -1,0 +1,169 @@
+
+<div class="register-page">
+
+  <div class="register-container">
+
+    <div class="register-left">
+
+      <a routerLink="/" class="brand">
+        <span class="brand-icon">M</span>
+        Masar
+      </a>
+
+      <div class="welcome-content">
+        <span class="welcome-label">START YOUR JOURNEY</span>
+
+        <h1>Build your future with the right opportunity.</h1>
+
+        <p>
+          Create your account and discover internship opportunities
+          that help you grow, learn and succeed.
+        </p>
+
+        <div class="welcome-points">
+          <div>✓ Explore internship opportunities</div>
+          <div>✓ Connect with companies</div>
+          <div>✓ Build your professional experience</div>
+        </div>
+      </div>
+
+      <div class="left-footer">
+        Masar © 2026
+      </div>
+
+    </div>
+
+    <div class="register-right">
+
+      <div class="form-wrapper">
+
+        <a routerLink="/" class="back-home">← Back to Home</a>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+          Join Masar and start your journey.
+        </p>
+
+        <form (ngSubmit)="register()" novalidate>
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              [(ngModel)]="fullName"
+              placeholder="Enter your full name"
+            />
+            @if (errors()['fullName']) {
+              <small class="field-error">{{ errors()['fullName'] }}</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="Enter your email"
+            />
+            @if (errors()['email']) {
+              <small class="field-error">{{ errors()['email'] }}</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              [(ngModel)]="phone"
+              placeholder="Enter your phone number"
+            />
+            @if (errors()['phone']) {
+              <small class="field-error">{{ errors()['phone'] }}</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="institution">Educational Institution</label>
+            <input
+              type="text"
+              id="institution"
+              name="institution"
+              [(ngModel)]="institution"
+              placeholder="Enter your university or college"
+            />
+            @if (errors()['institution']) {
+              <small class="field-error">{{ errors()['institution'] }}</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="major">Major</label>
+            <input
+              type="text"
+              id="major"
+              name="major"
+              [(ngModel)]="major"
+              placeholder="e.g. Computer Science"
+            />
+            @if (errors()['major']) {
+              <small class="field-error">{{ errors()['major'] }}</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              [(ngModel)]="password"
+              placeholder="Create a password"
+            />
+            @if (errors()['password']) {
+              <small class="field-error">{{ errors()['password'] }}</small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              [(ngModel)]="confirmPassword"
+              placeholder="Confirm your password"
+            />
+            @if (errors()['confirmPassword']) {
+              <small class="field-error">{{ errors()['confirmPassword'] }}</small>
+            }
+          </div>
+
+          @if (message()) {
+            <small class="field-error" role="alert">{{ message() }}</small>
+          }
+
+          <button type="submit" class="register-btn" [disabled]="saving()">
+            Create Account →
+          </button>
+
+        </form>
+
+        <div class="login-text">
+          Already have an account?
+          <a routerLink="/login">Sign In</a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

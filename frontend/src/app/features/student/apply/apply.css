@@ -1,0 +1,26 @@
+:host { display: block; background: #f5f7fb; min-height: 100vh; font-family: Arial, sans-serif; color: #172b4d; }
+.apply-page { padding: 40px 7% 60px; }
+.apply-container { max-width: 1100px; margin: auto; }
+.back-link { display: inline-block; color: #3478f6; text-decoration: none; font-weight: 700; margin-bottom: 22px; }
+.apply-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: start; }
+.card { background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 10px 35px #1b3b6a12; }
+.eyebrow { color: #3478f6; font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+.summary h2 { margin: 10px 0 4px; font-size: 24px; }
+.company { color: #718096; margin: 0 0 18px; }
+.meta { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; font-size: 14px; color: #536176; }
+.summary h3 { font-size: 14px; margin: 18px 0 10px; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; }
+.skills span { background: #e8f0ff; color: #3478f6; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.quals { padding-left: 18px; color: #536176; font-size: 14px; line-height: 1.8; margin: 0; }
+.form-card h1 { margin: 0 0 20px; font-size: 26px; }
+.applicant { background: #f0f5ff; border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; margin-bottom: 20px; font-size: 13px; color: #536176; }
+.applicant a { color: #3478f6; font-weight: 700; text-decoration: none; }
+label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+textarea { width: 100%; box-sizing: border-box; border: 1px solid #e4eaf3; border-radius: 9px; padding: 14px; font: inherit; font-size: 14px; resize: vertical; outline: none; }
+textarea:focus { border-color: #3478f6; }
+.hint { display: block; color: #8490a3; margin-top: 6px; }
+.alert { background: #fdecec; color: #c0392b; padding: 12px 14px; border-radius: 8px; font-size: 13px; margin: 14px 0; }
+.alert a { color: #c0392b; font-weight: 700; }
+.submit-btn { width: 100%; margin-top: 16px; background: #3478f6; color: #fff; border: none; padding: 15px; border-radius: 9px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.submit-btn:hover { background: #2264db; }
+@media (max-width: 850px) { .apply-layout { grid-template-columns: 1fr; } }

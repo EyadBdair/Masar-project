@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.angular/
+bin/
+obj/
+.vs/
+*.user
+appsettings.Development.json
+backend/Final_project/App_Data/cv/

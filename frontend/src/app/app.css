@@ -1,0 +1,2 @@
+.load-error { background: #fdecec; color: #c0392b; padding: 12px 7%; font: 14px Arial, sans-serif; text-align: center; }
+.load-error button { margin-left: 10px; border: 1px solid #c0392b; background: #fff; color: #c0392b; border-radius: 6px; padding: 5px 12px; cursor: pointer; }

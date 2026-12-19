@@ -1,0 +1,49 @@
+<div class="apps-page">
+  <div class="apps-container">
+    <div class="heading">
+      <span class="eyebrow">STUDENT ACCOUNT</span>
+      <h1>My Applications</h1>
+      <p>Track every application you have submitted.</p>
+    </div>
+
+    <div class="summary-cards">
+      <div class="sum"><h2>{{ applications().length }}</h2><span>Total</span></div>
+      @for (s of statuses; track s) {
+        <div class="sum"><h2>{{ count(s) }}</h2><span>{{ s }}</span></div>
+      }
+    </div>
+
+    <div class="tabs">
+      <button type="button" [class.active]="selectedFilter() === 'All'" (click)="selectedFilter.set('All')">All</button>
+      @for (s of statuses; track s) {
+        <button type="button" [class.active]="selectedFilter() === s" (click)="selectedFilter.set(s)">{{ s }}</button>
+      }
+    </div>
+
+    <div class="list">
+      @for (a of filtered(); track a.id) {
+        <div class="row">
+          <div class="info">
+            <h3>{{ a.opportunity?.title ?? 'Opportunity removed' }}</h3>
+            <p>{{ a.opportunity?.companyName }}</p>
+            <small>Submitted on {{ a.submittedAt | date: 'mediumDate' }}</small>
+          </div>
+          <span [class]="statusClass(a.status)">{{ a.status }}</span>
+          <a [routerLink]="['/my-applications', a.id]" class="view">View Details →</a>
+        </div>
+      } @empty {
+        <div class="empty">
+          <h3>No applications to show</h3>
+          <p>
+            @if (applications().length === 0) {
+              You have not applied to any opportunity yet.
+            } @else {
+              No applications with this status.
+            }
+          </p>
+          <a routerLink="/opportunities" class="view">Browse Opportunities →</a>
+        </div>
+      }
+    </div>
+  </div>
+</div>

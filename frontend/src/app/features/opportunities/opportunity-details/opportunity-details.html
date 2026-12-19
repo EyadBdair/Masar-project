@@ -1,0 +1,164 @@
+
+@if (opportunity(); as opportunity) {
+<div class="details-page">
+
+  <div class="page-container">
+
+    <a routerLink="/opportunities" class="back-link">
+      <span>←</span> Back to Opportunities
+    </a>
+
+    <div class="details-layout">
+
+      <main class="main-content">
+
+        <section class="details-card">
+
+          <div class="job-header">
+
+            <div class="company-icon">
+              {{ opportunity.companyInitial }}
+            </div>
+
+            <div class="job-heading">
+              <span class="job-label">{{ typeLabel() }}</span>
+              <h1>{{ opportunity.title }}</h1>
+              <p>{{ opportunity.companyName }}</p>
+            </div>
+
+          </div>
+
+          <div class="job-info">
+
+            <div class="info-item">
+              <span class="info-icon">📍</span>
+              <div>
+                <small>Location</small>
+                <strong>{{ opportunity.location }}, Jordan</strong>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="info-icon">💼</span>
+              <div>
+                <small>Opportunity Type</small>
+                <strong>{{ opportunity.type }}</strong>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="info-icon">🕒</span>
+              <div>
+                <small>Duration</small>
+                <strong>{{ opportunity.duration }}</strong>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span class="info-icon">📚</span>
+              <div>
+                <small>Field</small>
+                <strong>{{ opportunity.categoryName }}</strong>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="content-section">
+            <h2>About This Opportunity</h2>
+
+            <p>{{ opportunity.description }}</p>
+          </div>
+
+          <div class="content-section">
+            <h2>Required Skills</h2>
+
+            <div class="skills-list">
+              @for (skill of opportunity.skills; track skill) {
+                <span>{{ skill }}</span>
+              }
+            </div>
+          </div>
+
+          <div class="content-section">
+            <h2>Qualifications</h2>
+
+            <ul class="qualifications-list">
+              @for (q of opportunity.qualifications; track q) {
+                <li>{{ q }}</li>
+              }
+            </ul>
+          </div>
+
+        </section>
+
+      </main>
+
+      <aside class="sidebar">
+
+        <div class="apply-card">
+
+          <span class="card-label">APPLICATION</span>
+
+          <h2>Interested in this opportunity?</h2>
+
+          <p>
+            Take the next step in your career and gain valuable practical experience.
+          </p>
+
+          <div class="deadline-box">
+            <small>Application Deadline</small>
+            <strong>{{ opportunity.deadline | date: 'longDate' }}</strong>
+          </div>
+
+          @if (auth.isAdmin()) {
+            <div class="login-note">You are viewing this page as an administrator.</div>
+          } @else if (blockedReason()) {
+            <span class="apply-btn disabled" aria-disabled="true">Applications Closed</span>
+            <div class="login-note blocked">{{ blockedReason() }}</div>
+          } @else if (!auth.isLoggedIn()) {
+            <a
+              routerLink="/login"
+              [queryParams]="{ returnUrl: '/apply/' + opportunity.id }"
+              class="apply-btn">
+              Apply Now →
+            </a>
+            <div class="login-note">You need to log in before submitting your application.</div>
+          } @else if (alreadyApplied()) {
+            <span class="apply-btn disabled" aria-disabled="true">Already Applied ✓</span>
+            <div class="login-note">
+              You have already applied to this opportunity.
+              <a routerLink="/my-applications">View my applications</a>
+            </div>
+          } @else {
+            <a [routerLink]="['/apply', opportunity.id]" class="apply-btn">Apply Now →</a>
+          }
+
+        </div>
+
+        <div class="help-card">
+          <div class="help-icon">?</div>
+          <h3>Need Help?</h3>
+          <p>
+            Make sure your profile is complete before applying for an internship.
+          </p>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </div>
+
+</div>
+} @else {
+  <div class="details-page">
+    <div class="page-container">
+      <a routerLink="/opportunities" class="back-link"><span>←</span> Back to Opportunities</a>
+      <section class="details-card">
+        <h1>Opportunity not found</h1>
+        <p>This opportunity does not exist or is no longer available.</p>
+      </section>
+    </div>
+  </div>
+}

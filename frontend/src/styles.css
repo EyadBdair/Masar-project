@@ -1,0 +1,59 @@
+/* Global styles shared by several pages (status badges, admin tables/forms). */
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+/* ----- Application status badges (student + admin) ----- */
+.status {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.status-submitted { background: #e8f0ff; color: #2f6fe0; }
+.status-under-review { background: #fff4e0; color: #c67a0a; }
+.status-accepted { background: #e5f8ef; color: #1e8a56; }
+.status-rejected { background: #fdecec; color: #c0392b; }
+.status-published { background: #e5f8ef; color: #1e8a56; }
+.status-draft { background: #eef1f6; color: #5f6f86; }
+.status-closed { background: #fdecec; color: #c0392b; }
+
+/* ----- Admin area ----- */
+.adm-page { font-family: Arial, sans-serif; color: #172b4d; }
+.adm-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.adm-head h1 { margin: 0 0 6px; font-size: 30px; }
+.adm-head p { margin: 0; color: #718096; }
+.adm-card { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 10px 35px #1b3b6a12; margin-bottom: 24px; }
+.adm-card h2 { margin: 0 0 16px; font-size: 18px; }
+.adm-toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.adm-input, .adm-select, .adm-textarea { padding: 11px 13px; border: 1px solid #e0e7f2; border-radius: 8px; font: inherit; font-size: 14px; outline: none; background: #fff; width: 100%; }
+.adm-toolbar .adm-input { max-width: 320px; }
+.adm-toolbar .adm-select { max-width: 200px; }
+.adm-input:focus, .adm-select:focus, .adm-textarea:focus { border-color: #3478f6; }
+.adm-table-wrap { overflow-x: auto; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.adm-table th { text-align: left; font-size: 11px; letter-spacing: 1px; color: #8490a3; padding: 10px 12px; border-bottom: 1px solid #edf1f7; }
+.adm-table td { padding: 13px 12px; border-bottom: 1px solid #f1f4f9; vertical-align: middle; }
+.adm-table small { display: block; color: #8490a3; margin-top: 3px; }
+.adm-empty { text-align: center; color: #8490a3; padding: 30px !important; }
+.adm-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.adm-btn { border: none; padding: 9px 15px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-block; }
+.adm-btn.primary { background: #3478f6; color: #fff; }
+.adm-btn.primary:hover { background: #2264db; }
+.adm-btn.ghost { background: #eef3fd; color: #3478f6; }
+.adm-btn.success { background: #e5f8ef; color: #1e8a56; }
+.adm-btn.warn { background: #fff4e0; color: #c67a0a; }
+.adm-btn.danger { background: #fdecec; color: #c0392b; }
+.adm-modal-overlay { position: fixed; inset: 0; background: #0f234266; display: grid; place-items: center; padding: 20px; z-index: 50; }
+.adm-modal { background: #fff; border-radius: 14px; padding: 26px; width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto; }
+.adm-modal h2 { margin: 0 0 18px; }
+.adm-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.adm-form .full { grid-column: 1 / -1; }
+.adm-form label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.adm-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.adm-error { background: #fdecec; color: #c0392b; padding: 11px 14px; border-radius: 8px; font-size: 13px; margin-top: 14px; }
+.adm-notice { background: #e5f8ef; color: #1e8a56; padding: 11px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
+.adm-error.page-error { margin: 0 0 16px; }
+button[type='submit']:disabled { opacity: 0.6; cursor: wait; }
+@media (max-width: 640px) { .adm-form { grid-template-columns: 1fr; } }

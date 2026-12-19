@@ -1,0 +1,190 @@
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">YOUR CAREER STARTS HERE</span>
+
+    <h1>
+      Find Your <span>Perfect</span><br>
+      Internship Opportunity
+    </h1>
+
+    <p>
+      Connect with leading companies, discover exciting internship
+      opportunities, and take the first step toward your future career.
+    </p>
+
+    <form class="hero-search" (ngSubmit)="search()">
+      <input
+        type="text"
+        name="q"
+        [(ngModel)]="searchText"
+        placeholder="Search by title or company..."
+        aria-label="Search opportunities by title or company" />
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="hero-actions">
+      <a routerLink="/opportunities" class="primary-btn">
+        Browse Opportunities →
+      </a>
+
+      @if (!auth.isLoggedIn()) {
+        <a routerLink="/register" class="secondary-btn">Register</a>
+        <a routerLink="/login" class="secondary-btn">Login</a>
+      }
+    </div>
+
+    <div class="hero-trust">
+      <span>✓ Verified opportunities</span>
+      <span>✓ Easy application</span>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="visual-card main-card">
+      <div class="visual-icon">💼</div>
+      <span class="card-label">Career Opportunity</span>
+      <h3>Your Future Starts Today</h3>
+      <p>Discover opportunities that match your ambitions.</p>
+      <div class="visual-line"></div>
+      <div class="visual-bottom">
+        <span>Masar</span>
+        <span class="online-dot">● Active</span>
+      </div>
+    </div>
+
+    <div class="floating-card">
+      <span class="floating-icon">🚀</span>
+      <div>
+        <strong>Start Growing</strong>
+        <small>Your career journey</small>
+      </div>
+    </div>
+
+    <div class="circle-decoration"></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat-item">
+    <h2>{{ stats().opportunities }}</h2>
+    <p>Open Opportunities</p>
+  </div>
+
+  <div class="stat-item">
+    <h2>{{ stats().companies }}</h2>
+    <p>Partner Companies</p>
+  </div>
+
+  <div class="stat-item">
+    <h2>{{ stats().students }}</h2>
+    <p>Registered Students</p>
+  </div>
+
+  <div class="stat-item">
+    <h2>{{ stats().applications }}</h2>
+    <p>Submitted Applications</p>
+  </div>
+</section>
+
+<section class="opportunities-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">EXPLORE OPPORTUNITIES</span>
+      <h2>Featured Internships</h2>
+      <p>Discover opportunities to learn, grow, and gain experience.</p>
+    </div>
+
+    <a routerLink="/opportunities" class="view-all">
+      View All Opportunities →
+    </a>
+  </div>
+
+  <div class="opportunity-grid">
+    @for (job of featured(); track job.id) {
+      <div class="opportunity-card">
+        <div class="company-top">
+          <div class="company-logo" [class]="'company-logo ' + job.colorClass + '-logo'">
+            {{ job.companyInitial }}
+          </div>
+          <span class="type-badge">{{ job.type }}</span>
+        </div>
+
+        <h3>{{ job.title }}</h3>
+        <p class="company-name">{{ job.companyName }}</p>
+
+        <div class="job-info">
+          <span>📍 {{ job.location }}, Jordan</span>
+          <span>🕒 {{ job.duration }}</span>
+        </div>
+
+        <div class="card-footer">
+          <span class="deadline">Deadline: {{ job.deadline | date: 'mediumDate' }}</span>
+          <a [routerLink]="['/opportunity', job.id]">View Details →</a>
+        </div>
+      </div>
+    } @empty {
+      <p>No open opportunities at the moment. Please check back soon.</p>
+    }
+  </div>
+</section>
+
+<section class="how-section">
+  <div class="section-heading centered">
+    <span class="eyebrow">SIMPLE PROCESS</span>
+    <h2>How Masar Works</h2>
+    <p>Three simple steps to start your professional journey.</p>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-number">01</div>
+      <div class="step-icon">👤</div>
+      <h3>Create Your Account</h3>
+      <p>Register and build your student profile with your academic information.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">02</div>
+      <div class="step-icon">🔎</div>
+      <h3>Explore Opportunities</h3>
+      <p>Browse available internships and find the opportunity that suits you.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">03</div>
+      <div class="step-icon">📩</div>
+      <h3>Apply & Get Started</h3>
+      <p>Submit your application and follow its status through your account.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="section-heading centered">
+    <span class="eyebrow">ABOUT THE PORTAL</span>
+    <h2>About Masar</h2>
+    <p>
+      Masar is a portal that connects students with internship and training
+      opportunities offered by partner companies. Students create a profile, apply online and
+      follow their application status, while administrators manage opportunities, companies and
+      applications.
+    </p>
+    <p class="contact-line">
+      Contact us: masar&#64;gmail.com &nbsp;|&nbsp; 0790328361 &nbsp;|&nbsp; Zarqa, Jordan
+    </p>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div>
+    <span class="eyebrow">YOUR NEXT CHAPTER</span>
+    <h2>Ready to Start Your Career Journey?</h2>
+    <p>Create your account and discover opportunities waiting for you.</p>
+  </div>
+
+  @if (!auth.isLoggedIn()) {
+    <a routerLink="/register" class="cta-btn">Join Masar →</a>
+  } @else {
+    <a routerLink="/opportunities" class="cta-btn">Browse Opportunities →</a>
+  }
+</section>

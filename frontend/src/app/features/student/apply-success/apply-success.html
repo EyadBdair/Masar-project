@@ -1,0 +1,27 @@
+<div class="success-page">
+  <div class="success-card">
+    @if (application(); as a) {
+      <div class="check">✓</div>
+      <h1>Application Submitted!</h1>
+      <p>Your application has been sent successfully. You can follow its status at any time.</p>
+
+      <div class="summary">
+        <div><small>Opportunity</small><strong>{{ opportunity()?.title }}</strong></div>
+        <div><small>Company</small><strong>{{ opportunity()?.companyName }}</strong></div>
+        <div><small>Submitted on</small><strong>{{ a.submittedAt | date: 'medium' }}</strong></div>
+        <div><small>Status</small><strong>{{ a.status }}</strong></div>
+      </div>
+
+      <div class="actions">
+        <a routerLink="/my-applications" class="primary">View My Applications</a>
+        <a routerLink="/opportunities" class="secondary">Browse More Opportunities</a>
+      </div>
+    } @else {
+      <h1>Confirmation not found</h1>
+      <p>We could not find this application.</p>
+      <div class="actions">
+        <a routerLink="/my-applications" class="primary">My Applications</a>
+      </div>
+    }
+  </div>
+</div>
